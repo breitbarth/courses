@@ -1,0 +1,135 @@
+---
+title: "Games User Research: Psychology Inside the Studio"
+description: "How psychologists inside game studios run playtests, think-aloud sessions, surveys, and analytics to understand players, and how to build a portfolio without a degree."
+module: 5
+moduleTitle: "Research and Community Lanes"
+lesson: 1
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import ProcessFlow from '@components/ProcessFlow.astro';
+
+## The Psychologist Who Ships Games
+
+**Games user research (GUR)** is the field where people trained in psychology and human-computer interaction help studios understand how players actually experience a game. Large studios have research teams; smaller ones hire contractors or agencies.
+
+Many user researchers have psychology degrees, but plenty come from other backgrounds with a strong **portfolio** of studies. It's one of the most direct ways to use psychology in games without a clinical license.
+
+A widely read introduction is **Celia Hodent's** *The Gamer's Brain*, written by a psychologist who led user experience work at major studios.
+
+---
+
+## The Core Methods
+
+| Method | What it answers | How it works |
+|---|---|---|
+| **Playtest with observation** | Where do players get stuck or confused? | Watch players with no help; note every hesitation |
+| **Think-aloud** | What are players thinking in the moment? | Players narrate their thoughts as they play |
+| **Interviews** | Why did they feel or act that way? | Open questions after play |
+| **Surveys** | How common is a reaction across many players? | Standard questions with rating scales |
+| **Analytics / telemetry** | What do thousands of players actually do? | Logged data: deaths, quits, time per level |
+| **Biometrics** (some studios) | Physiological arousal and attention | Eye tracking, heart rate, skin response |
+
+The best insights come from **combining** methods: analytics shows *where* 40% of players quit; a playtest shows *why*.
+
+---
+
+## A Playtest from Start to Finish
+
+<ProcessFlow
+  label="Running a small playtest"
+  color="#0f766e"
+  steps={[
+    { title: "Research question", detail: "e.g. Do new players understand the crafting system?" },
+    { title: "Recruit", detail: "5–8 players who match the target audience" },
+    { title: "Observe", detail: "Neutral instructions, think-aloud, no hints" },
+    { title: "Debrief", detail: "Short interview and survey" },
+    { title: "Report", detail: "Top issues, evidence, severity, recommendations" },
+  ]}
+/>
+
+A well-known rule of thumb from usability research is that around **five participants** reveal most of the big usability problems in a single round, so small, repeated tests beat one large one.
+
+---
+
+## Writing Neutral Questions
+
+Your biggest enemy is **bias**, yours and the questions'.
+
+| Leading (bad) | Neutral (good) |
+|---|---|
+| "Wasn't the boss fight exciting?" | "How would you describe the boss fight?" |
+| "Did you find the menu confusing?" | "Talk me through finding the settings." |
+| "Would you buy this?" | "What, if anything, would make this worth paying for to you?" |
+
+And during the session: **don't help.** When a player is stuck, the stuck moment *is* the data.
+
+<Pitfall title="Defending the Game">
+
+**Common mistake:** explaining the design to a confused player ("Oh, you're supposed to press Y there"). It feels kind, but it erases the finding. Note the confusion, the time it lasted, and what the player tried. Fixing it is the designers' job after your report.
+
+</Pitfall>
+
+<TryIt title="Run a 30-Minute Playtest">
+
+Pick a short indie game (a game-jam entry is perfect) that a friend has never played.
+
+1. Write one research question.
+2. Ask your friend to think aloud for 15 minutes; you only say "What are you thinking?"
+3. Ask three neutral debrief questions.
+4. Write a one-page report: top three issues, what you saw, and a suggested fix.
+
+Three of these reports make a starter **portfolio**. Fit check: did you enjoy **watching** more than **helping**? Researchers get a kick out of the first.
+
+</TryIt>
+
+---
+
+## Key Takeaways
+
+- **Games user research** applies psychology methods to understand player experience inside studios.
+- Methods: **observation, think-aloud, interviews, surveys, analytics, biometrics**; combine them.
+- Small, repeated tests (around **five players**) catch most big usability problems.
+- Use **neutral questions** and **don't help** during sessions.
+- A **portfolio of studies** can open doors even without a psychology degree.
+
+<Quiz
+  questions={[
+    {
+      question: "Analytics shows 40% of players quit at level 3. What's the best next step?",
+      options: [
+        "Delete level 3",
+        "Run a playtest to observe why players struggle there",
+        "Add a loot box at level 3",
+        "Survey only the players who finished the game"
+      ],
+      correctIndex: 1,
+      explanation: "Analytics shows where; observation reveals why."
+    },
+    {
+      question: "Which is a neutral question?",
+      options: [
+        "Didn't you love the soundtrack?",
+        "Was the tutorial too long?",
+        "How would you describe the tutorial?",
+        "Wasn't that boss unfair?"
+      ],
+      correctIndex: 2,
+      explanation: "It doesn't suggest an answer."
+    },
+    {
+      question: "A playtester is stuck for two minutes. What should you do?",
+      options: [
+        "Tell them the solution",
+        "Note what they try and how long it takes, without helping",
+        "End the session",
+        "Skip to the next level for them"
+      ],
+      correctIndex: 1,
+      explanation: "The struggle is the finding. Helping erases the data."
+    }
+  ]}
+/>
