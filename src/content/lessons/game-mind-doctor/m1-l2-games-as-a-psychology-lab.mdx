@@ -1,0 +1,139 @@
+---
+title: "Why Games Are a Psychology Lab"
+description: "The core theories every gaming-psychology role uses: self-determination theory, flow, and the idea that games are need-satisfying machines. Plus your first fit check."
+module: 1
+moduleTitle: "Mapping the Territory"
+lesson: 2
+duration: "25 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import LoopDiagram from '@components/LoopDiagram.astro';
+
+## Why Psychologists Love Games
+
+Games are one of the few places where people **choose** to work hard, fail repeatedly, and come back for more. That makes them a gift to psychology:
+
+- Behavior is **measurable**: every click, death, and purchase can be logged.
+- Motivation is **visible**: players vote with their time.
+- Emotions run **hot and fast**: frustration, triumph, belonging, and shame can all show up in a 20-minute match.
+
+Whichever lane you pick, you'll lean on the same few big ideas. Here are the two that do the most work.
+
+---
+
+## Self-Determination Theory (SDT)
+
+Developed by psychologists **Edward Deci and Richard Ryan**, SDT says humans have three basic psychological needs. When they are met, people feel energized and well. When they are blocked, motivation sours.
+
+| Need | Meaning | How games feed it |
+|---|---|---|
+| **Competence** | Feeling effective and growing | Clear goals, fair challenge, visible progress, good feedback |
+| **Autonomy** | Feeling that your actions are your own choice | Builds, playstyles, open worlds, meaningful decisions |
+| **Relatedness** | Feeling connected to others | Teams, guilds, co-op, shared stories |
+
+Ryan later worked with game researcher **Scott Rigby** and others to apply SDT to games. Their studies found that how well a game satisfies these needs predicts enjoyment and wanting to keep playing better than graphics or genre do.
+
+SDT also explains the dark side. A player who plays because they **feel compelled** (fear of losing a streak, guilt, pressure from a team) has the same hours as one who plays because they **want to**, but a very different experience. Researchers call this **harmonious versus obsessive passion**, and it shows up again in Module 3.
+
+---
+
+## Flow
+
+Psychologist **Mihaly Csikszentmihalyi** described **flow**: total absorption in an activity where time seems to vanish. Flow tends to happen when:
+
+- the **challenge matches your skill** (too easy is boring, too hard is anxious),
+- the **goals are clear**, and
+- **feedback is immediate**.
+
+Games are practically flow factories: difficulty curves, matchmaking, and instant feedback are all tools for keeping players in that channel.
+
+<LoopDiagram
+  label="The engagement loop most games are built around"
+  colors={["#0f766e", "#0d9488", "#115e59"]}
+  steps={[
+    { title: "Challenge", subtitle: "within reach" },
+    { title: "Action", subtitle: "choices" },
+    { title: "Feedback", subtitle: "instant" },
+    { title: "Growth", subtitle: "skill rises" },
+    { title: "Level up", subtitle: "harder goal" },
+  ]}
+/>
+
+---
+
+## Same Theory, Five Jobs
+
+Here's how each lane uses these ideas:
+
+- **Coach:** "Your teammate's flaming is crushing your competence and relatedness; let's protect them."
+- **User researcher:** "Players in level 3 lose autonomy because the only path is hidden."
+- **Trust & safety:** "Toxicity drives players out because it attacks relatedness."
+- **Wellbeing designer:** "This daily-login streak creates compulsion, not desire."
+- **Clinician:** "This client games 10 hours a day because it's the only place they feel competent."
+
+<Pitfall title="Assuming Engagement Equals Wellbeing">
+
+**Common mistake:** treating "players play a lot" as proof that a game is good for them. Hours tell you about engagement, not experience. A player may be in joyful flow or grinding out of fear of falling behind. Always ask *why* someone plays, not just *how much*.
+
+</Pitfall>
+
+<TryIt title="Need Audit of Your Favorite Game">
+
+Pick a game you've played a lot. Rate each need from 1 to 5 based on how well the game meets it **for you**: competence, autonomy, relatedness. Then answer:
+
+- Which need keeps you coming back?
+- Was there a period when you kept playing but enjoyed it less? Which need dropped?
+
+</TryIt>
+
+---
+
+## Module 1 Fit Check
+
+Answer quickly and honestly:
+
+1. Did the role table in Lesson 1 make you **excited** or **deflated**? Which row did your eyes go back to?
+2. When you did the Need Audit, were you more curious about **your own mind** or about **how the game was designed** to affect you? (Own mind leans clinical or coaching; design leans research or wellbeing design.)
+3. Would you read a 300-page book on self-determination theory? Yes, maybe, or no?
+
+Write your answers down. Every module ends with a check like this, and the pattern across them matters more than any single answer.
+
+---
+
+## Key Takeaways
+
+- Games are a natural psychology lab: behavior is measurable and emotions run high.
+- **Self-determination theory:** competence, autonomy, and relatedness drive healthy motivation.
+- **Flow** happens when challenge matches skill with clear goals and instant feedback.
+- **Engagement isn't wellbeing**: the *why* behind play matters more than the hours.
+
+<Quiz
+  questions={[
+    {
+      question: "A player says, 'I don't even enjoy it anymore, but I can't break my 200-day login streak.' Which idea fits best?",
+      options: ["Flow", "Obsessive (compelled) passion", "High autonomy", "Relatedness satisfaction"],
+      correctIndex: 1,
+      explanation: "Playing from pressure or fear of loss rather than desire is the obsessive side of passion, a sign of a weak autonomy need."
+    },
+    {
+      question: "Which condition best supports flow?",
+      options: [
+        "Challenge far above skill",
+        "Vague goals so players explore",
+        "Challenge matched to skill, clear goals, immediate feedback",
+        "Long delays between action and result"
+      ],
+      correctIndex: 2,
+      explanation: "Flow depends on balanced challenge, clear goals, and quick feedback."
+    },
+    {
+      question: "Guilds, duo queues, and co-op raids most directly feed which SDT need?",
+      options: ["Competence", "Autonomy", "Relatedness", "None of them"],
+      correctIndex: 2,
+      explanation: "Social play meets the need to feel connected to others."
+    }
+  ]}
+/>

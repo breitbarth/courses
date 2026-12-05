@@ -1,0 +1,134 @@
+---
+title: "Rewards, Habits, and Dark Patterns"
+description: "How reinforcement schedules, loot boxes, and engagement tricks shape player behavior, where design crosses into manipulation, and how to talk about it without moral panic."
+module: 2
+moduleTitle: "Understanding Players"
+lesson: 2
+duration: "25 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+
+## The Psychology Behind "One More Game"
+
+In the mid-20th century, psychologist **B.F. Skinner** studied how rewards shape behavior. His key finding for games: *when* a reward comes matters as much as *what* it is.
+
+| Schedule | How rewards arrive | Game example | Behavior it produces |
+|---|---|---|---|
+| **Fixed ratio** | Every N actions | Level up every 1,000 XP | Bursts of effort, pause after reward |
+| **Fixed interval** | After set time | Daily login bonus | Checking in at the right time |
+| **Variable ratio** | After an unpredictable number of actions | Rare drops, loot boxes, gacha pulls | Steady, persistent behavior that's hard to stop |
+| **Variable interval** | After unpredictable time | Random world events | Frequent checking |
+
+**Variable ratio** schedules produce the most persistent behavior. That's why slot machines use them, and why the same structure in games gets attention from regulators.
+
+---
+
+## Habits and Cues
+
+Habits form when a **cue** reliably leads to a **behavior** that earns a **reward**. Games build cues on purpose: notification pings, energy bars that refill on a timer, limited-time events. None of this is evil in itself; every good game teaches habits. The question is **whose interest the habit serves.**
+
+---
+
+## When Design Becomes a Dark Pattern
+
+A **dark pattern** is a design that pushes people toward choices they wouldn't make with full information and a clear head. Common examples in games:
+
+- **Fear of missing out (FOMO):** limited-time items that pressure players to log in or buy now.
+- **Obscured costs:** premium currencies (gems, coins) that hide how much real money you're spending.
+- **Loot boxes and gacha:** paid random rewards on variable-ratio schedules.
+- **Pay-to-skip friction:** designing a game to be tedious, then selling the fix.
+- **Social obligation:** guild or streak systems where stopping lets other people down.
+
+### What regulators have done
+
+- **Belgium's** gaming authority ruled in 2018 that paid loot boxes can count as illegal gambling under its law.
+- Several countries, including **China**, require games to publish loot-box odds, and the major console makers and app stores have adopted odds-disclosure rules.
+- Research on loot boxes (for example by **David Zendle** and colleagues) has repeatedly found a link between loot-box spending and **problem-gambling symptoms**, though a link isn't proof of cause.
+
+Rules change often and differ by country, so check the current situation where you live.
+
+---
+
+## Avoiding Moral Panic
+
+Rewards and habits are also how games teach skills and create joy. A thoughtful gaming psychologist holds two truths:
+
+1. Most players engage with these systems **without harm**.
+2. A **minority**, often young people or those already vulnerable to gambling or compulsive behavior, can be seriously harmed, and design choices affect how many.
+
+Your credibility in any lane depends on being precise rather than alarmed.
+
+<Pitfall title="Calling Every Reward System 'Addictive'">
+
+**Common mistake:** saying "games are designed to be addictive like drugs." It sounds expert but overstates the evidence and makes gamers stop listening. Be specific: "This system uses a variable-ratio schedule tied to real money, which is the structure most associated with gambling-like harm."
+
+</Pitfall>
+
+<TryIt title="Dark Pattern Hunt">
+
+Open a free-to-play game on your phone or PC and spend 15 minutes noting every:
+
+- **Timer** (energy, daily reset, event countdown)
+- **Currency** (how many layers between real money and items?)
+- **Random paid reward**
+- **Social pressure** (streaks, guild obligations)
+
+For each, ask: does this serve the player's goals, the company's, or both? If you loved this hunt, note it: **wellbeing design and research** lanes do this for a living.
+
+</TryIt>
+
+---
+
+## Module 2 Fit Check
+
+1. Which lesson grabbed you more: **understanding individual players** (2.1) or **analyzing systems that shape many players** (2.2)?
+2. During the interviews and the hunt, did you feel the urge to **help** someone, **fix** a design, or **measure** something?
+3. Would you be comfortable telling a game studio their monetization might harm vulnerable players?
+
+Helping points to coaching or clinical work; fixing points to design; measuring points to research; speaking up to studios fits trust & safety and wellbeing design.
+
+---
+
+## Key Takeaways
+
+- **Variable-ratio** rewards produce the most persistent behavior; they power loot boxes and gacha.
+- Habits are built from **cue → behavior → reward**; the ethical question is whose interest they serve.
+- **Dark patterns** include FOMO, obscured costs, paid randomness, and social obligation.
+- Loot-box spending is **linked** to problem-gambling symptoms; regulation varies by country.
+- Be **precise, not panicked**.
+
+<Quiz
+  questions={[
+    {
+      question: "A gacha game gives a rare character after an unpredictable number of paid pulls. Which reinforcement schedule is that?",
+      options: ["Fixed ratio", "Fixed interval", "Variable ratio", "Variable interval"],
+      correctIndex: 2,
+      explanation: "Rewards after an unpredictable number of actions is a variable-ratio schedule, the most persistent one."
+    },
+    {
+      question: "Why are premium currencies (gems, crystals) often considered a dark pattern?",
+      options: [
+        "They are illegal everywhere",
+        "They hide the real-money cost of items",
+        "They make games load slower",
+        "They only exist in single-player games"
+      ],
+      correctIndex: 1,
+      explanation: "Extra currency layers make it harder for players to judge how much real money they're spending."
+    },
+    {
+      question: "Which statement is the most accurate, credible way to describe loot boxes?",
+      options: [
+        "Loot boxes are exactly as addictive as heroin.",
+        "Loot boxes are completely harmless.",
+        "Loot-box spending is linked to problem-gambling symptoms, especially for vulnerable players.",
+        "Loot boxes were banned worldwide in 2018."
+      ],
+      correctIndex: 2,
+      explanation: "This matches the research without overstating it."
+    }
+  ]}
+/>

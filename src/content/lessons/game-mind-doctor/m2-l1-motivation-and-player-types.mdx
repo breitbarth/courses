@@ -1,0 +1,117 @@
+---
+title: "Motivation and Player Types"
+description: "Learn the player-motivation models industry and researchers use, from Bartle's four types to data-driven motivation profiles, and how to read a player's 'why' in conversation."
+module: 2
+moduleTitle: "Understanding Players"
+lesson: 1
+duration: "25 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+
+## Why Motivation Models Matter
+
+If you coach a player, research a game, or try to help someone cut back, the first question is always the same: **what does this person get from playing?** Motivation models are shortcuts for answering it.
+
+---
+
+## Bartle's Four Types (1996)
+
+Game designer **Richard Bartle** watched players in early text-based online worlds (MUDs) and proposed four types:
+
+| Type | Enjoys | Typical behavior |
+|---|---|---|
+| **Achievers** | Points, levels, completion | Grinding for ranks, 100% completion |
+| **Explorers** | Discovering how the world works | Hunting secrets, testing mechanics |
+| **Socializers** | Other players | Guild chat, helping newbies, roleplay |
+| **Killers** | Acting on other players | PvP, dominating, sometimes griefing |
+
+Bartle's model is famous and useful for conversation, but it has limits: it came from one kind of game, it wasn't built from statistical data, and real people mix types. Bartle himself warned against using it as a personality test.
+
+---
+
+## Data-Driven Models
+
+Later researchers surveyed large numbers of players and used statistics to find clusters of motivation.
+
+- **Nick Yee** surveyed thousands of online-game players in the 2000s and found three broad groups of motivation: **achievement**, **social**, and **immersion**. Importantly, they were *independent*: one player can score high on all three.
+- Yee later co-founded **Quantic Foundry**, whose model (built from hundreds of thousands of survey responses) groups motivations into pairs such as **Action** (destruction, excitement), **Social** (community, competition), **Mastery** (challenge, strategy), **Achievement** (completion, power), **Immersion** (fantasy, story), and **Creativity** (design, discovery).
+
+The big lesson from the data: **motivation is a profile, not a box.** A player can love competition *and* story *and* building.
+
+---
+
+## Reading Motivation in Conversation
+
+You won't hand a stressed player a survey. In practice you listen for clues:
+
+| They say... | Likely motivation |
+|---|---|
+| "I just need to hit Diamond this season." | Achievement, competition |
+| "I mostly log on because my friends are on." | Social, relatedness |
+| "I love figuring out weird builds." | Mastery, creativity, autonomy |
+| "It's the only time I stop thinking about everything." | Escape, immersion, possibly coping |
+
+That last one deserves extra attention. **Escapism** isn't bad in itself; stories have always offered escape. But research distinguishes healthy, **self-expanding** escape (trying out new experiences) from **self-suppressing** escape (avoiding problems). The second kind is linked to worse wellbeing and to problematic play. You'll meet it again in Module 3.
+
+<Pitfall title="Labeling Players Instead of Listening">
+
+**Common mistake:** deciding someone is "a Killer" or "just an Achiever" and treating them that way. Motivation shifts with life stage, mood, and game. Use models to generate questions ("Is it the rank or the people you climb with?"), not conclusions.
+
+</Pitfall>
+
+<TryIt title="Interview Three Gamers">
+
+Ask three people who play games (friends, family, a Discord) these questions and take notes:
+
+1. What's a game you've played a lot, and what pulled you back?
+2. What would make you quit it tomorrow?
+3. How do you feel right after a session: better, same, or worse?
+
+Then sort each person's answers into motivations. Notice: **did you enjoy the interview itself?** That reaction is fit-check data for coaching, research, and clinical lanes alike.
+
+</TryIt>
+
+---
+
+## Key Takeaways
+
+- **Bartle's types** (Achiever, Explorer, Socializer, Killer) are a useful vocabulary but not a scientific test.
+- Survey-based models (**Yee**, **Quantic Foundry**) show that motivation is a **profile** of independent drives.
+- In conversation, listen for **what the player gets** from play.
+- Watch for **self-suppressing escape**: playing to avoid problems is a risk signal.
+
+<Quiz
+  questions={[
+    {
+      question: "What is the main limitation of Bartle's player types?",
+      options: [
+        "They only apply to mobile games",
+        "They weren't derived from large-scale statistical data and people mix types",
+        "They were banned by the WHO",
+        "They only describe children"
+      ],
+      correctIndex: 1,
+      explanation: "Bartle's model came from observing MUD players; later survey research showed motivations are independent and combinable."
+    },
+    {
+      question: "Nick Yee's research found achievement, social, and immersion motivations were...",
+      options: ["Mutually exclusive", "Independent of each other", "The same thing", "Only present in single-player games"],
+      correctIndex: 1,
+      explanation: "A single player can score high or low on each one; they don't trade off against each other."
+    },
+    {
+      question: "Which statement is the strongest signal to explore further for possible problematic play?",
+      options: [
+        "I love figuring out new builds.",
+        "I play with my cousins every Friday.",
+        "Gaming is the only time I don't have to think about my life.",
+        "I want to finish the story before the sequel."
+      ],
+      correctIndex: 2,
+      explanation: "Using play mainly to avoid problems (self-suppressing escape) is linked to poorer wellbeing and problematic gaming."
+    }
+  ]}
+/>

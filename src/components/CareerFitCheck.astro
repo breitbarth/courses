@@ -1,0 +1,169 @@
+---
+// Self-scored interest check across five gaming-psychology career lanes.
+// Each statement is rated 1–5; results rank the lanes and are saved locally.
+const lanes = {
+  clinical: { name: 'Clinical path (therapist → psychologist → psychiatrist)', next: 'Take a Mental Health First Aid course, read about gaming disorder treatment, and talk to a counselor or psychologist about how they trained. This is the long road: degree plus supervised hours plus a license.' },
+  coach: { name: 'Esports mental performance coach', next: 'Offer free mental-skills sessions to a local or collegiate team for 6 weeks, using the session structure from Module 4. Look into sport psychology coursework and the CMPC credential if you love it.' },
+  research: { name: 'Games user researcher', next: 'Run three small playtests of an indie game (friends or a game jam), write up findings, and post them as a portfolio piece. Read The Gamer’s Brain by Celia Hodent.' },
+  safety: { name: 'Trust & safety / community wellbeing', next: 'Volunteer as a moderator in a game Discord, keep a log of tricky cases and how you handled them, and study a published community code of conduct line by line.' },
+  design: { name: 'Wellbeing-focused or therapeutic game design', next: 'Make a tiny game in a weekend jam about a feeling (stress, focus, grief) and ask five players what it did to them. Look up the serious-games and games-for-health communities.' },
+};
+
+const statements: { text: string; lane: keyof typeof lanes }[] = [
+  { text: 'I would happily listen to someone talk about a hard week for an hour, without trying to fix it fast.', lane: 'clinical' },
+  { text: 'I am willing to spend 6–10+ years in school and supervised training to treat people properly.', lane: 'clinical' },
+  { text: 'Diagnoses, medications, and how the brain works are topics I read about for fun.', lane: 'clinical' },
+  { text: 'I get a buzz from helping a player stop tilting and climb.', lane: 'coach' },
+  { text: 'I like routines, goal-setting, and keeping people accountable.', lane: 'coach' },
+  { text: 'I would enjoy working with a team during scrims and tournaments, under pressure.', lane: 'coach' },
+  { text: 'Watching someone get confused by a game menu makes me want to take notes, not grab the controller.', lane: 'research' },
+  { text: 'I enjoy designing surveys or experiments and finding patterns in what people say and do.', lane: 'research' },
+  { text: 'Writing a clear report that changes a team’s decision sounds satisfying.', lane: 'research' },
+  { text: 'I stay calm when people are being hostile online, and I want to make spaces safer.', lane: 'safety' },
+  { text: 'I am comfortable making judgment calls with rules that are never perfectly clear.', lane: 'safety' },
+  { text: 'I think about how a whole community feels, not just one player.', lane: 'safety' },
+  { text: 'I notice how a game’s rewards and timers are trying to shape my behavior.', lane: 'design' },
+  { text: 'I would love to build something playable that helps people feel or cope better.', lane: 'design' },
+  { text: 'I care whether a game respects players’ time, money, and attention.', lane: 'design' },
+];
+---
+<div class="learning-block lab not-prose" data-fitcheck data-lanes={JSON.stringify(lanes)}>
+  <div class="learning-block-title">🧭 Career Fit Check</div>
+  <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
+    Rate each statement from <strong>1</strong> (not me at all) to <strong>5</strong> (very me). Be honest; nobody sees this but you. Your answers are saved in this browser only.
+  </p>
+  <ol class="space-y-4">
+    {statements.map((s, i) => (
+      <li class="fitcheck-item" data-lane={s.lane}>
+        <p class="text-sm text-gray-800 dark:text-gray-200 mb-2">{i + 1}. {s.text}</p>
+        <div class="flex gap-2" role="group" aria-label={`Rating for statement ${i + 1}`}>
+          {[1, 2, 3, 4, 5].map((v) => (
+            <button type="button" class="fitcheck-btn" data-q={i} data-v={v} aria-pressed="false">{v}</button>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="mt-5 flex flex-wrap items-center gap-3">
+    <button type="button" class="fitcheck-score">See my results</button>
+    <button type="button" class="fitcheck-reset">Reset</button>
+    <span class="fitcheck-status text-xs text-gray-500 dark:text-gray-400"></span>
+  </div>
+  <div class="fitcheck-results mt-5" hidden></div>
+</div>
+
+<style>
+  .fitcheck-btn {
+    width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+    border: 1px solid rgb(203 213 225); font-size: 0.85rem; font-weight: 600;
+    color: rgb(51 65 85); background: white; transition: all 0.15s;
+  }
+  :global(.dark) .fitcheck-btn { background: rgb(17 24 39); border-color: rgb(75 85 99); color: rgb(229 231 235); }
+  .fitcheck-btn[aria-pressed='true'] { background: #0f766e; border-color: #0f766e; color: white; }
+  .fitcheck-score, .fitcheck-reset {
+    padding: 0.45rem 0.9rem; border-radius: 0.5rem; font-size: 0.85rem; font-weight: 600;
+  }
+  .fitcheck-score { background: #0f766e; color: white; }
+  .fitcheck-reset { border: 1px solid rgb(203 213 225); color: rgb(71 85 105); }
+  :global(.dark) .fitcheck-reset { border-color: rgb(75 85 99); color: rgb(209 213 219); }
+</style>
+
+<script>
+  // Bump the version whenever the statements change, so old answers are ignored.
+  const KEY = 'game-mind-doctor-fitcheck-v1';
+
+  function save(value: Record<string, number> | null) {
+    try {
+      if (value) localStorage.setItem(KEY, JSON.stringify(value));
+      else localStorage.removeItem(KEY);
+    } catch {
+      // Storage blocked or full: answers still work for this visit.
+    }
+  }
+
+  function init(root: HTMLElement) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const lanes = JSON.parse(root.dataset.lanes || '{}') as Record<string, { name: string; next: string }>;
+    const items = Array.from(root.querySelectorAll<HTMLElement>('.fitcheck-item'));
+    const results = root.querySelector<HTMLElement>('.fitcheck-results')!;
+    const status = root.querySelector<HTMLElement>('.fitcheck-status')!;
+    let answers: Record<string, number> = {};
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}') as Record<string, unknown>;
+      items.forEach((_, i) => {
+        const v = saved[i];
+        if (typeof v === 'number' && v >= 1 && v <= 5) answers[i] = v;
+      });
+    } catch {
+      answers = {};
+    }
+
+    const paint = () => {
+      root.querySelectorAll<HTMLButtonElement>('.fitcheck-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', String(answers[b.dataset.q!] === Number(b.dataset.v)));
+      });
+      status.textContent = `${Object.keys(answers).length} of ${items.length} answered`;
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('.fitcheck-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        answers[b.dataset.q!] = Number(b.dataset.v);
+        save(answers);
+        paint();
+      });
+    });
+
+    root.querySelector('.fitcheck-reset')!.addEventListener('click', () => {
+      answers = {};
+      save(null);
+      results.hidden = true;
+      results.innerHTML = '';
+      paint();
+    });
+
+    root.querySelector('.fitcheck-score')!.addEventListener('click', () => {
+      const answered = Object.keys(answers).length;
+      if (answered < items.length) {
+        status.textContent = `Answer all ${items.length} statements first (${answered} done).`;
+        return;
+      }
+      const totals: Record<string, number> = {};
+      const counts: Record<string, number> = {};
+      items.forEach((item, i) => {
+        const lane = item.dataset.lane!;
+        totals[lane] = (totals[lane] || 0) + answers[i];
+        counts[lane] = (counts[lane] || 0) + 1;
+      });
+      const ranked = Object.keys(totals)
+        .map((lane) => ({ lane, pct: Math.round(((totals[lane] - counts[lane]) / (counts[lane] * 4)) * 100) }))
+        .sort((a, b) => b.pct - a.pct);
+      const overall = Math.round(ranked.reduce((s, r) => s + r.pct, 0) / ranked.length);
+      const top = ranked[0];
+      const verdict = top.pct >= 75
+        ? 'Strong pull. Your top lane is worth a real 90-day test.'
+        : top.pct >= 50
+          ? 'Real interest. Test your top lane cheaply before committing money or years.'
+          : 'Mild interest so far. That is a useful answer too: maybe gaming psychology is a hobby lens, not a career.';
+
+      results.innerHTML = `
+        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-1">${verdict}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Overall spark across all lanes: ${overall}%</p>
+        <ul class="space-y-2 mb-4">
+          ${ranked.map((r) => `
+            <li>
+              <div class="flex justify-between text-xs text-gray-700 dark:text-gray-300"><span>${lanes[r.lane].name}</span><span>${r.pct}%</span></div>
+              <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full" style="width:${r.pct}%;background:#0f766e"></div></div>
+            </li>`).join('')}
+        </ul>
+        <p class="text-sm text-gray-800 dark:text-gray-200"><strong>Your first experiment:</strong> ${lanes[top.lane].next}</p>`;
+      results.hidden = false;
+    });
+
+    paint();
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-fitcheck]').forEach(init);
+  });
+</script>
