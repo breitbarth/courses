@@ -1,0 +1,107 @@
+---
+title: "Reviewing What the AI Gives You"
+description: "Catch the mistakes AI assistants make on profile pages, from upgraded titles and drifting numbers to copied layouts and dead services, using a real profile build as the case study."
+module: 6
+moduleTitle: "Building It With AI"
+lesson: 2
+duration: "35 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## A Real Build, Reviewed
+
+The running example for this course, [github.com/clarkngo](https://github.com/clarkngo), was built with an AI coding assistant over a few sessions. The assistant did a lot well: it read the owner's website and résumé, verified every link, built the banner, and checked which stats services were up. And review still caught real problems. They're worth studying because they're the **typical** ones, not freak accidents.
+
+| What the AI did | Why it happened | What review changed |
+|---|---|---|
+| Gave the owner a job title, "AI Engineer & Course Developer," that was nicer than the official "Student Worker" | Asked to describe the work, it wrote a title that matched the work rather than the record | Official title, with the work described in the bullets |
+| Described a GitHub organization as "Founder & Admin (2019–present)" | It saw admin rights and assumed current involvement | "Founder (2019)," past tense, because the owner no longer maintains it |
+| Laid the page out almost exactly like the profile that inspired it | It was shown one example and followed it closely | Own banner, palette, section voice, and project cards |
+| Used a metric from the website while the résumé said something different | Two sources disagreed and it picked one without flagging it | The owner chose the accurate source, and the other was flagged for fixing |
+| Wrote "64 free courses" | True on the day it was written; a new course made it 65 | Updated, and counts added to the routine check |
+
+None of these are coding bugs. The Markdown was fine. Each one is a **fact or identity** problem, and that's where your review time should go.
+
+---
+
+## The Review Checklist for AI Output
+
+Run this on every section an assistant gives you, before you commit it.
+
+<CodeLab title="Seven Questions for Every AI Draft">
+
+1. **Titles.** Is every job title, role and degree exactly what's on the record? Watch for upgrades ("Engineer" for "Intern," "Lead" for "Member").
+2. **Tense.** Does anything say "present" or "currently" for something you've stopped doing?
+3. **Numbers.** Does every number appear in your source pack, from one consistent source? Delete any you can't trace.
+4. **Links.** Does every link exist and go where it says? AI assistants can make up URLs that look right (a repo name you never created, a path that 404s). Run the link-check script from Module 5.
+5. **Things you didn't give it.** Is there any claim, skill or project that wasn't in your material? Remove it or confirm it.
+6. **Privacy.** No phone, address, confidential project names, or plans that aren't public yet, even if they were in your résumé.
+7. **Identity.** Would someone who knows the profile that inspired you recognize it as a copy? If so, change the palette, voice or layout until it's yours.
+
+</CodeLab>
+
+<Pitfall title="Asking the AI to Check Its Own Work">
+
+**Common mistake:** finishing with "double-check everything is accurate" and trusting the yes. The assistant can re-check things it can actually verify (whether a link returns 200, whether the HTML is valid), and that's worth doing. But it can't know your real title or which of two numbers is true if you never told it. Facts about you need your review against your own records.
+
+</Pitfall>
+
+---
+
+## What GitHub Will Strip
+
+AI assistants know HTML and CSS well, which is part of the problem: they'll happily write `style="..."`, `<style>` blocks, custom fonts and JavaScript that GitHub removes (Module 3). The draft looks great in the chat's preview and plain on your profile.
+
+Two habits prevent this:
+
+- **Say it in your setup prompt:** "GitHub strips CSS, style attributes and scripts; use only HTML GitHub allows."
+- **Check the live page** after every commit, in light and dark mode and on a phone.
+
+---
+
+## Services Change Under You
+
+An assistant's knowledge has a cutoff date, and free services come and go. While building the running example, the best-known stats-card service was returning "deployment paused" errors, so the assistant tested several, used the two that worked, and put them low on the page. Do the same:
+
+- Test every third-party image URL before embedding it (the loop in Module 5).
+- Prefer images you own (your banner, files in `assets/`) for anything near the top.
+- Re-test during your term check-in.
+
+<TryIt title="Review Your AI Draft">
+
+Take the section you built with AI in the last lesson, plus your list of "things the AI added."
+
+1. Run the seven-question checklist on it, line by line.
+2. Run the link-check script on your whole README.
+3. For every change you make, write one line: what it said, what's true, and which question caught it.
+
+If you found nothing at all, check again with fresh eyes tomorrow. Most first drafts have at least one fact to fix.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "An AI draft lists you as 'Machine Learning Engineer' at your campus job. Your offer letter says 'Student Assistant.' What do you do?",
+      options: ["Keep it; it describes the work better", "Change it to 'Student Assistant' and describe the ML work in the bullets", "Ask the AI if it's okay", "Remove the job"],
+      correctIndex: 1,
+      explanation: "Use the title on the record. The bullets carry the substance, and nothing can be contradicted in a background check."
+    },
+    {
+      question: "Where should most of your review time go when checking AI-written README sections?",
+      options: ["Markdown syntax", "Facts and identity: titles, tense, numbers, links, privacy, and whether it looks like you", "Emoji choice", "Line lengths"],
+      correctIndex: 1,
+      explanation: "The markup is usually fine. The typical AI mistakes are about facts and identity."
+    },
+    {
+      question: "The AI says every link in your README is correct. What's the right next step?",
+      options: ["Trust it", "Run the link-check script and click anything it flags yourself", "Delete all links", "Ask a second AI"],
+      correctIndex: 1,
+      explanation: "Verify with a tool and your own eyes. An assistant may have invented a URL that looks right."
+    }
+  ]}
+/>
