@@ -1,0 +1,122 @@
+---
+title: "Plan Your Story Before You Pick a Single Badge"
+description: "Decide who the page is for, write a one-sentence pitch, and choose the sections that support it, so the design serves the story instead of burying it."
+module: 2
+moduleTitle: "Content First"
+lesson: 1
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import ProcessFlow from '@components/ProcessFlow.astro';
+
+## Content Before Decoration
+
+Most weak profile READMEs have the same shape: a big animated greeting, forty technology badges, three stats cards, and no sentence that says what the person has built. The decoration took an afternoon; the story never got written.
+
+Flip the order. Write the words first, in plain Markdown, and only decorate once a stranger could understand the plain version.
+
+---
+
+## Step 1: Pick One Primary Reader
+
+You can't write for everyone. Pick the reader whose decision matters most in the next six months:
+
+- **"Hire me as a junior developer"** → a hiring manager scanning for proof you can ship.
+- **"Join my open-source project"** → a contributor checking whether you're active and approachable.
+- **"I teach and build learning tools"** → educators and students looking for resources.
+
+Write it down: *"This page is mainly for ______, who wants to know ______."*
+
+---
+
+## Step 2: Write a One-Sentence Pitch
+
+Your pitch answers "what do you do?" in a way only you could answer. A formula that works:
+
+> **I [build/do X] for [whom or what], and I'm [currently doing Y].**
+
+| Weak | Stronger |
+|---|---|
+| Passionate developer who loves technology | I build web apps with React and FastAPI, and I'm learning to deploy ML models on AWS |
+| Student \| Coder \| Dreamer | CS student building accessibility tools; my last project reads PDF menus aloud |
+| Full-stack engineer | Ex-eBay engineer who now builds AI systems and the courses that teach them |
+
+The last one is roughly the running example's pitch. Notice it uses a real fact (eBay), a direction (AI systems), and something distinctive (teaching).
+
+---
+
+## Step 3: Choose Your Sections
+
+Pick 4–7 sections from this menu. You don't need all of them, and the order should follow your reader's questions.
+
+<ProcessFlow
+  label="A common section order, following the reader's questions"
+  color="#6a11cb"
+  steps={[
+    { title: "Header", detail: "Name, pitch, links", badge: "who?" },
+    { title: "Intro / Right now", detail: "2–4 sentences, current focus", badge: "what now?" },
+    { title: "Projects", detail: "3–9 best pieces of work", badge: "proof?" },
+    { title: "Experience", detail: "Roles with results", badge: "track record?" },
+    { title: "Toolbox", detail: "Languages and tools you've used", badge: "fit?" },
+    { title: "Personal", detail: "Off the keyboard", badge: "human?" },
+  ]}
+/>
+
+Other sections worth considering if they're true for you: **Research/publications**, **Courses or tutorials you've made**, **Talks**, **Community work**, **Stats** (Module 5). The running example adds "Research" and "Contributions to CityU" because those are real strengths. A student might add "Hackathons" instead.
+
+<Pitfall title="The Badge Wall">
+
+**Common mistake:** listing every technology you've touched as a badge, 30 or 40 in a row. To a reader, a wall of logos means "I've heard of these." Twelve tools you've actually shipped something with, grouped sensibly, say more. If you can't point to a project that used a tool, leave it off.
+
+</Pitfall>
+
+---
+
+## Step 4: Give It a Voice
+
+Section names and a sentence or two of personality are what make a page feel like *you*. A few ways people do it:
+
+- **Theme the headings** to match a hobby, as long as they stay clear. The running example uses light game language ("Inventory" for the toolbox, "Player One" on the banner) because pixel art and games are part of the owner's identity. A musician might use "Setlist" for projects.
+- **Write the intro in first person,** as you'd say it out loud.
+- **End with something human:** a sport you coach, languages you speak, a past career that explains your interests.
+
+Keep clarity first: "🎒 Inventory" works because the icons underneath make the meaning obvious. A heading nobody can decode costs you the skimming reader.
+
+<TryIt title="Plain-Text Draft">
+
+In a blank `README.md` (no badges, no HTML), write:
+
+1. Your reader sentence (as a comment: `<!-- For: ... -->`).
+2. Your one-sentence pitch as the first line under a heading.
+3. The headings for 4–7 sections, in order.
+4. Two or three bullet points under each.
+
+Show it to someone outside tech and ask: "What do I do, and what's the best thing I've built?" If they can answer, your content works.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "What should you finish before adding badges and banners?",
+      options: ["A stats card", "A plain-text version a stranger can understand", "An animated greeting", "A list of every technology you've used"],
+      correctIndex: 1,
+      explanation: "Content first. Decoration on an unclear story just makes the unclear story louder."
+    },
+    {
+      question: "Which pitch gives a hiring manager the most to work with?",
+      options: ["Passionate coder and lifelong learner", "Developer | Gamer | Dreamer", "I build React + FastAPI apps and I'm learning to deploy ML models on AWS", "Ask me about anything"],
+      correctIndex: 2,
+      explanation: "It names real skills and a current direction, so the reader knows what to look for in your projects."
+    },
+    {
+      question: "You want themed section headings. What's the rule?",
+      options: ["The more obscure the better", "Clarity first; the theme must not hide what the section contains", "Never use themes", "Only use emojis, no words"],
+      correctIndex: 1,
+      explanation: "Personality helps, but a skimming reader must still understand each section at a glance."
+    }
+  ]}
+/>

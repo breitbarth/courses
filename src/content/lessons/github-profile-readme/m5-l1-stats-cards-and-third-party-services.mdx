@@ -1,0 +1,105 @@
+---
+title: "Stats Cards and the Services Behind Them"
+description: "Add streak and summary stats if they help your story, test each service before relying on it, and plan for the day one goes down."
+module: 5
+moduleTitle: "Stats, Shipping, and Upkeep"
+lesson: 1
+duration: "25 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## Do You Need Stats at All?
+
+Stats cards (streaks, top languages, commit counts) are the most copied part of profile READMEs and the least informative. Ask what they say about *you*:
+
+- **Helpful** when they back up your story: a steady streak for someone who ships in public, or a language breakdown that matches the role you want.
+- **Harmful** when they contradict it: a "top language: HTML" card on a profile pitching backend engineering, or a streak card showing a long gap you'd rather explain in person.
+
+Stats go **near the bottom**. They support your projects; they don't replace them.
+
+---
+
+## How Stats Cards Work
+
+Your README can't run code, so stats come from **image services**: you put a URL in an `<img>` tag, the service queries GitHub's API for your username, and returns an SVG card. That means:
+
+1. **They depend on someone else's server.** Free services run on donated hosting and rate-limited API tokens.
+2. **They can disappear without warning.** When this course was written, the best-known stats service returned "deployment paused" errors, while a streak service and a summary-cards service were working fine.
+3. **They only see what GitHub shows them.** Private-repo work may be missing unless you change your profile settings to show private contributions (counts only, no details).
+
+<CodeLab title="Test Before You Embed">
+
+Paste each card URL into your browser before adding it. Or check all of them from a terminal (Codespaces has one):
+
+```bash
+for u in \
+  "https://streak-stats.demolab.com?user=YOUR_USERNAME" \
+  "https://github-profile-summary-cards.vercel.app/api/cards/stats?username=YOUR_USERNAME"
+do
+  printf "%s  %s\n" "$(curl -s -o /dev/null -w '%{http_code}' "$u")" "$u"
+done
+```
+
+`200` means the service returned a card. Anything else (`402`, `503`, a timeout) means don't use it today.
+
+Then embed the ones that work, sized consistently and centered:
+
+```html
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=YOUR_USERNAME&theme=tokyonight&hide_border=true" alt="GitHub streak stats" height="170" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=YOUR_USERNAME&theme=tokyonight" alt="GitHub stats" height="170" />
+</p>
+```
+
+Most services accept color options (`theme`, `background`, `ring` and so on). Match them to your palette from Module 4.
+
+</CodeLab>
+
+<Pitfall title="A Broken Image Above the Fold">
+
+**Common mistake:** putting a stats card at the top of the profile. When the service goes down, the first thing a recruiter sees is a broken-image icon. Keep third-party images low on the page, give them clear alt text, and make sure nothing important (your name, your pitch, your projects) depends on them.
+
+</Pitfall>
+
+---
+
+## More Robust Options
+
+If you like stats but don't want to depend on a free service:
+
+- **Self-host:** several stats projects can be deployed to your own free hosting account with your own API token, so you're not sharing a rate limit with thousands of users.
+- **Generate with GitHub Actions:** a scheduled workflow in your profile repository can generate an SVG (a contribution "snake" animation, a list of your latest blog posts) and commit it. The image then lives in your repository, like your banner. Check the workflow's permissions and the action's source before you add it, since it runs with write access to your repository.
+- **Skip them.** Many strong profiles have no stats at all.
+
+<TryIt title="Decide and Test">
+
+Write one sentence: "My stats help my story because ______" (or "they don't, so I'll skip them"). If you add them, test every URL with the loop above, use your palette, and place them just above your personal section.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Your stats card URL returns HTTP 503 'deployment paused'. What should you do?",
+      options: ["Embed it anyway; it'll come back", "Leave it out or switch to a service that returns 200", "Move it to the top so people notice", "Make the repository private"],
+      correctIndex: 1,
+      explanation: "A failing service shows visitors a broken image. Use one that works today, or skip it."
+    },
+    {
+      question: "Where do stats cards belong on the page?",
+      options: ["At the very top", "Near the bottom, supporting your projects", "Inside the banner", "Repeated in every section"],
+      correctIndex: 1,
+      explanation: "Stats support the story. Put them low so an outage doesn't break the first impression."
+    },
+    {
+      question: "What's an advantage of generating an image with a GitHub Actions workflow?",
+      options: ["It runs JavaScript in the README", "The image is committed to your own repository, so it doesn't depend on a shared free service", "It needs no permissions", "It works only in dark mode"],
+      correctIndex: 1,
+      explanation: "The workflow commits the result into your repo, like your banner. Do review its permissions first."
+    }
+  ]}
+/>

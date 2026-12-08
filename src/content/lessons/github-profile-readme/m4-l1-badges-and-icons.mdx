@@ -1,0 +1,113 @@
+---
+title: "Badges and Icons Without the Badge Wall"
+description: "Read and build shields.io badge URLs, pick a palette that's yours, use an icon row for your toolbox, and write alt text so screen readers get the same information."
+module: 4
+moduleTitle: "Your Visual Identity"
+lesson: 1
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## Anatomy of a Badge URL
+
+Most badges come from [shields.io](https://shields.io), a free service that turns a URL into a small SVG image. A static badge looks like this:
+
+```text
+https://img.shields.io/badge/  linkedin  -  in%2Fclarkngo  -  0A66C2  ?style=flat-square&labelColor=0F0720&logo=linkedin&logoColor=white
+                               └ label ┘    └── message ──┘    └ color ┘   └──────────────────── options ─────────────────────┘
+```
+
+(Spaces added for reading; the real URL has none.)
+
+| Part | Rules |
+|---|---|
+| **label** (left side) | Text. Use `_` or `%20` for a space. |
+| **message** (right side) | Text. A literal `-` must be written `--`, `_` as `__`, and `/` as `%2F`. |
+| **color** | A hex code without `#`, or a name like `blue`. |
+| `style` | `flat`, `flat-square`, `plastic`, `for-the-badge` (big, all caps), `social`. |
+| `labelColor` | Background of the left side. Great for a consistent look. |
+| `logo` | An icon name from [Simple Icons](https://simpleicons.org), like `python`, `linkedin`, `githubactions`. |
+| `logoColor` | Usually `white` on dark badges. |
+
+If you leave out the label, write `badge/-message-color` or `badge/message-color` for a one-part badge.
+
+---
+
+## A Palette That's Yours
+
+Badges are where profiles start to look identical: everyone uses each tool's brand color in `for-the-badge` style. To look like yourself instead:
+
+- **Pick 3–5 colors** and reuse them. The running example takes its website's purple (`#6A11CB`) and lighter tints (`8B5CF6`, `A78BFA`, `C4B5FD`, `E9D5FF`), all with the same dark `labelColor` (`0F0720`).
+- **Use one style** everywhere. `flat-square` is quieter; `for-the-badge` is louder. Mixing them looks accidental.
+- **Write labels in your voice:** `playground · 30+ live projects` says more than `Portfolio`.
+
+<CodeLab title="Build Your Link Badges">
+
+```html
+<p align="center">
+  <a href="https://you.github.io/"><img src="https://img.shields.io/badge/website-you.github.io-6A11CB?style=flat-square&labelColor=0F0720" alt="Website: you.github.io" /></a>
+  <a href="https://www.linkedin.com/in/you/"><img src="https://img.shields.io/badge/linkedin-in%2Fyou-0A66C2?style=flat-square&labelColor=0F0720&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://you.github.io/research/"><img src="https://img.shields.io/badge/research-publications-A78BFA?style=flat-square&labelColor=0F0720" alt="Research and publications" /></a>
+</p>
+```
+
+Paste each badge URL into your browser's address bar first. If it shows an image, the URL works. If it shows an error badge, check your dashes and special characters.
+
+</CodeLab>
+
+---
+
+## The Toolbox: Icons Instead of Forty Badges
+
+For "languages and tools," a single row of icons is calmer than a wall of text badges. [skillicons.dev](https://skillicons.dev) returns one image with many icons:
+
+```html
+<img src="https://skillicons.dev/icons?i=py,ts,react,fastapi,aws,docker,githubactions,linux&perline=8" alt="Python, TypeScript, React, FastAPI, AWS, Docker, GitHub Actions, Linux" />
+```
+
+Some tools won't have an icon (newer AI frameworks, for example). Add those as one plain line of text under the icons:
+
+```markdown
+**AI stack:** Google ADK · MCP · RAG · Ollama · ChromaDB · MLflow
+```
+
+<Pitfall title="Badges With No Alt Text">
+
+**Common mistake:** `alt=""` or no alt at all. Screen-reader users then hear nothing, or a long URL read out letter by letter, and the same thing happens to everyone when an image service is down. Every badge, icon row and banner needs alt text that says what the image says: "LinkedIn", "Python, TypeScript, React...", "Clark Ngo, Software Architect and AI Engineer."
+
+</Pitfall>
+
+<TryIt title="Palette and Badges">
+
+1. Pick your 3–5 colors. If you have a website, a logo, or a favorite color, start there.
+2. Build 3–5 link badges (website, LinkedIn, plus one or two that are distinctive to you) in a single style with a shared `labelColor`.
+3. Replace any technology badge wall with one or two skillicons rows of tools you've actually shipped with.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "In a shields.io badge, how do you include a literal dash in the message?",
+      options: ["Use one dash", "Use two dashes (--)", "Use %20", "Dashes aren't allowed"],
+      correctIndex: 1,
+      explanation: "A single dash separates label, message and color, so a literal dash is written as --."
+    },
+    {
+      question: "What makes a set of badges look like yours instead of a template?",
+      options: ["Every tool's official brand color", "Mixing all four styles", "A small reused palette, one style, and labels in your voice", "Adding as many as possible"],
+      correctIndex: 2,
+      explanation: "Consistency and your own colors and wording are what set a profile apart."
+    },
+    {
+      question: "What should the alt text of a tool icon row say?",
+      options: ["Nothing; it's decorative", "The image URL", "The names of the tools shown", "'icons'"],
+      correctIndex: 2,
+      explanation: "Alt text should carry the same information as the image: the tool names."
+    }
+  ]}
+/>

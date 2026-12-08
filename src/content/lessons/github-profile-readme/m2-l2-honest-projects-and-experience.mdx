@@ -1,0 +1,121 @@
+---
+title: "Project and Experience Entries That Hold Up"
+description: "Write project and experience entries that show what you personally did and what changed, using your real titles and numbers you can defend in an interview."
+module: 2
+moduleTitle: "Content First"
+lesson: 2
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## The Interview Test
+
+Everything on your profile is a promise that you can talk about it. Before anything goes on the page, ask: **"If an interviewer asked me about this line, could I explain it for two minutes and back up every number?"** If not, rewrite it until you can.
+
+---
+
+## Project Entries: Built, Contributed, Result
+
+A strong project entry answers three questions in one or two lines:
+
+1. **What is it?** Plain language, no jargon in the first sentence.
+2. **What did I do?** Essential for team projects.
+3. **What happened?** A result, a user, a number, or a live demo.
+
+| Weak | Strong |
+|---|---|
+| Spam detector using ML | SMS spam classifier comparing six models; the deployed linear SVM reached 98.2% accuracy. **My part:** model comparison and hyperparameter tuning. |
+| Team capstone: meal app | Meal-planning app with pantry tracking and grocery lists. **My part:** the RAG recipe search service and the React pantry screen. [Live demo](#) |
+| Change tracker | Correlates alerts with recent deploys and feature-flag flips, inspired by a change-tracking tool I built features for at a previous job. [Live demo](#) |
+
+"My part" is the line most students leave out, and it's the one hiring managers look for. A team project with no stated contribution reads as "I was in the group."
+
+<Pitfall title="Private Class Repositories">
+
+**Common mistake:** pinning or linking a course repository that lives in your school's GitHub organization. Those are often private (classmates and visitors get a 404), and they may contain the instructor's starter code or graded material you shouldn't publish. Make a **public showcase version** in your own account instead: your own code, a fresh README explaining the project and your part, screenshots or a demo link, and no answer keys or other students' work. Check your course policy first.
+
+</Pitfall>
+
+---
+
+## Experience Entries: Use Your Real Title
+
+Use the **title on your offer letter or pay stub**, then let the bullets show the work. If your official title undersells what you do, add a short descriptor after it, but don't replace it.
+
+| Avoid | Do instead |
+|---|---|
+| **AI Engineer**, City University (your official title is Student Worker) | **Student Worker** · City University of Seattle, then bullets: *Designed and deployed RAG-based chat systems with MLOps...* |
+| **Lead Developer**, team project (there was no lead) | **Developer**, team project · built the auth service and CI pipeline |
+
+This exact correction happened on the running example's profile: an early draft gave a nicer-sounding title, and the owner changed it back to "Student Worker." The bullets underneath (RAG systems, a multi-agent framework, course development) carry the weight, and nothing on the page can be contradicted by a background check.
+
+The same rule applies to **roles you no longer hold.** "Founder & Admin (2019–present)" for a GitHub organization you no longer maintain becomes "Founder of the cityuseattle GitHub organization (2019)." Past tense, no inflated present.
+
+---
+
+## Numbers You Can Defend
+
+Metrics make entries memorable, but only if they're true and you know where they came from.
+
+- **Use one source of truth.** If your résumé says "1 minute to 10 seconds" and your website says "hours to under 10 minutes," pick the one that's accurate and fix the other. Interviewers do compare.
+- **Say what was measured.** "Cut response time 80%" is stronger as "cut backend response time 80% with async processing and caching."
+- **Round honestly.** "~5 hours a week" is fine; "saved the company millions" is not, unless you can show it.
+- **No number is fine.** A clear result ("used by 3 sections of CS 132") beats an invented percentage.
+
+<CodeLab title="Rewrite Three Entries">
+
+Take three entries from your résumé or project list and rewrite each in this template:
+
+```markdown
+- **[Project or Title]** | [Org or "Personal"] *([dates])*
+  - [What it is, in plain words.] **My part:** [what you personally did].
+  - [Result: number, user, outcome, or a link to a live demo.]
+```
+
+Then run the interview test on every line. Delete or soften anything you couldn't defend for two minutes.
+
+</CodeLab>
+
+---
+
+## What Not to Publish
+
+Your profile is public and indexed by search engines. Leave off:
+
+- **Phone number and home address.** Use a link to LinkedIn or a contact form instead.
+- **Personal email,** unless you're comfortable with spam. Many people use a separate address or rely on LinkedIn.
+- **Confidential employer or sponsor details:** internal project names, unreleased products, client names under NDA.
+- **Plans that aren't public yet,** such as an unlaunched program or initiative at your school or company. Wait until it's announced.
+
+<TryIt title="The Contradiction Check">
+
+Open your résumé, your LinkedIn, and your draft README side by side. Highlight every title, date, and number. Anywhere they disagree, decide which is true and fix the others today.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Your official job title is 'Student Assistant' but you do machine-learning engineering. What goes on your profile?",
+      options: ["Machine Learning Engineer", "Student Assistant, with bullets describing the ML work", "Senior ML Engineer (it sounds better)", "Leave the job off entirely"],
+      correctIndex: 1,
+      explanation: "Use your real title and let the bullets show the work. An inflated title can be contradicted in a background check."
+    },
+    {
+      question: "What's the most important line to add to a team project entry?",
+      options: ["The number of team members", "What you personally contributed", "The course grade", "The professor's name"],
+      correctIndex: 1,
+      explanation: "Without 'my part', a hiring manager can't tell what you did."
+    },
+    {
+      question: "Your capstone repo is private in the school's GitHub organization. What's the best way to showcase it?",
+      options: ["Pin it anyway", "Post the instructor's starter code publicly", "Create a public showcase version with your own code, a README, and your role, following course policy", "Skip it; capstones don't matter"],
+      correctIndex: 2,
+      explanation: "Visitors can't see private repos, and course material may not be yours to publish. A showcase version solves both."
+    }
+  ]}
+/>

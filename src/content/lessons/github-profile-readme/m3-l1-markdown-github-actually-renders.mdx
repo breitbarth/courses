@@ -1,0 +1,123 @@
+---
+title: "The Markdown and HTML GitHub Actually Renders"
+description: "Learn the GitHub-flavored Markdown you'll use every day, the small set of HTML tags GitHub allows, and what it silently strips, so your layout survives contact with the real page."
+module: 3
+moduleTitle: "The Markdown + HTML Toolkit"
+lesson: 1
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## Markdown First
+
+GitHub renders **GitHub Flavored Markdown (GFM)**. These cover 90% of a good profile:
+
+```markdown
+### 📍 Right now                      ← heading (### is a good size for sections)
+
+I build **web apps** and *ML tools*.  ← bold and italic
+
+- Building the AI 410 course labs     ← bullet list
+- Learning Rust on weekends
+
+[My website](https://example.com)     ← link
+![Screenshot of my app](assets/app.png)  ← image, with alt text
+
+| Project | What it does |            ← table
+| :--- | :--- |
+| Tells | Drills for interview patterns |
+
+---                                   ← horizontal rule between sections
+```
+
+Emoji shortcodes like `:rocket:` work, and so do real emoji characters. Use them as signposts (one per heading), not confetti.
+
+**Line breaks:** two lines written one under the other in Markdown join into a single paragraph. To force a break, end the line with `<br />` or leave a blank line between them.
+
+---
+
+## The HTML GitHub Allows
+
+For layout, GitHub lets you mix in a limited set of HTML tags. The ones you'll actually use:
+
+| Tag | What it's for |
+|---|---|
+| `<p align="center">` / `<div align="center">` | Center a row of badges or a banner |
+| `<img src="..." alt="..." width="..." height="...">` | Images you need to size |
+| `<a href="...">` | Make an image clickable |
+| `<br />` | Force a line break |
+| `<sub>` / `<sup>` | Small text: captions, card descriptions |
+| `<b>`, `<i>`, `<code>` | Formatting inside HTML blocks (Markdown `**bold**` often doesn't work there) |
+| `<table>`, `<tr>`, `<td width="33%" valign="top">` | Grid layouts (next lesson) |
+| `<details>` + `<summary>` | Collapsible sections |
+| `<picture>` + `<source media="(prefers-color-scheme: dark)">` | Different images for light and dark mode |
+
+---
+
+## What GitHub Strips
+
+GitHub sanitizes your HTML for security. These are removed without an error message:
+
+- **`<style>` blocks and `style="..."` attributes.** No custom CSS, fonts, or colors on text.
+- **`<script>` and event handlers** like `onclick`. No JavaScript, ever.
+- **`<iframe>`, forms and inputs.** No embedded videos or widgets.
+- **`class` and `id` for styling.** They don't do anything useful.
+
+So how do fancy profiles get colors, animation and custom fonts? Through **images**: badges, SVG banners and stats cards are pictures, rendered by an image service or stored in your repo. That's what Module 4 is about.
+
+<Pitfall title="Markdown Inside an HTML Block">
+
+**Common mistake:** writing `**bold**` or `[a link](url)` inside a `<td>` or `<p align="center">` and finding the raw asterisks on the page. Inside an HTML block, GitHub often treats the content as HTML, not Markdown. Either use HTML (`<b>`, `<a href>`) inside the block, or leave a blank line after the opening tag and before the closing tag so GitHub switches back to Markdown.
+
+</Pitfall>
+
+<CodeLab title="A Collapsible Section">
+
+Long lists belong behind a fold. Note the blank lines: they let Markdown work inside.
+
+```html
+<details>
+<summary><b>More projects (click to expand)</b></summary>
+
+- [**Orbit**](https://example.com/orbit): a learning map shaped like a solar system.
+- [**Workouts**](https://example.com/workouts): a floor reference for kettlebells and plyometrics.
+
+</details>
+```
+
+The running example uses this for about 35 extra projects, grouped by category, so the page stays short but nothing is lost.
+
+</CodeLab>
+
+<TryIt title="Break It on Purpose">
+
+In your profile README, add a `<p style="color:red">` paragraph and a `<script>` tag, commit, and look at the live page. Then remove them. Seeing what GitHub strips once will save you an hour of debugging later.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "You add style=\"font-family: Fira Code\" to a paragraph. What happens on GitHub?",
+      options: ["The font changes", "GitHub strips the style attribute", "The page fails to render", "Only dark mode uses the font"],
+      correctIndex: 1,
+      explanation: "GitHub removes style attributes and style blocks. Custom fonts and colors come from images like SVG banners and badges."
+    },
+    {
+      question: "Which tag gives you a collapsible section?",
+      options: ["<collapse>", "<details> with <summary>", "<accordion>", "<hidden>"],
+      correctIndex: 1,
+      explanation: "<details> and <summary> are standard HTML that GitHub allows."
+    },
+    {
+      question: "Your **bold** text inside a <td> shows literal asterisks. What's a fix?",
+      options: ["Use <b> instead, or add blank lines so Markdown applies", "Add more asterisks", "Switch to a private repo", "Use a <style> tag"],
+      correctIndex: 0,
+      explanation: "Inside HTML blocks, use HTML formatting, or leave blank lines around the Markdown content."
+    }
+  ]}
+/>

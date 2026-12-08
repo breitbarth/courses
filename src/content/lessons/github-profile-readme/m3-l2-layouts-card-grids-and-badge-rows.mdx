@@ -1,0 +1,124 @@
+---
+title: "Layouts: Card Grids, Badge Rows, and Phone Screens"
+description: "Build a project card grid with an HTML table, center a row of linked badges, and check how both behave on a phone."
+module: 3
+moduleTitle: "The Markdown + HTML Toolkit"
+lesson: 2
+duration: "30 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## Why Tables Are the Layout Tool
+
+GitHub doesn't allow CSS, so there's no grid or flexbox. The one structure that reliably puts things side by side is the HTML **table**. A table with three equal columns becomes a card grid; a table with one row becomes a header with text on the left and an image on the right.
+
+A Markdown table works for simple lists (course, description, link). Switch to an HTML table when you want each cell to look like a card: an emoji, a bold title, a short description and links stacked inside.
+
+---
+
+## A 3-Column Project Grid
+
+<CodeLab title="Project Cards">
+
+```html
+<table>
+<tr>
+  <td width="33%" valign="top">
+    🧪 <b><a href="https://github.com/you/pipeline-lab">Pipeline Lab</a></b><br />
+    <sub>Follow one question through tokens, embeddings, retrieval and generation.</sub><br />
+    <sub><code>Svelte · RAG</code></sub><br />
+    <sub><a href="https://github.com/you/pipeline-lab">code</a> · <a href="https://you.github.io/pipeline-lab/">live</a></sub>
+  </td>
+  <td width="33%" valign="top">
+    📡 <b><a href="https://github.com/you/change-radar">Change Radar</a></b><br />
+    <sub>Correlate alerts with recent deploys and feature-flag flips.</sub><br />
+    <sub><code>TypeScript · Observability</code></sub><br />
+    <sub><a href="https://github.com/you/change-radar">code</a> · <a href="https://you.github.io/change-radar/">live</a></sub>
+  </td>
+  <td width="33%" valign="top">
+    🎯 <b><a href="https://github.com/you/tells">Tells</a></b><br />
+    <sub>Train the first 30 seconds of an interview problem.</sub><br />
+    <sub><code>TypeScript</code></sub><br />
+    <sub><a href="https://github.com/you/tells">code</a> · <a href="https://you.github.io/tells/">live</a></sub>
+  </td>
+</tr>
+</table>
+```
+
+What each piece does:
+
+- `width="33%"` keeps the three columns equal instead of sizing to content.
+- `valign="top"` lines the cards up at the top even when descriptions differ in length.
+- `<sub>` makes descriptions smaller so the titles stand out.
+- **HTML inside the cell** (`<b>`, `<a>`) because Markdown is unreliable inside table cells.
+
+</CodeLab>
+
+Keep each description to **one sentence.** A card grid falls apart when one card has four lines and its neighbors have one.
+
+<Pitfall title="Too Many Columns">
+
+**Common mistake:** a 4- or 5-column grid that looks great on a laptop. On a phone, GitHub lets wide tables scroll sideways, and most of your cards end up off-screen. Three columns is the practical maximum; two is safer if your descriptions are long.
+
+</Pitfall>
+
+---
+
+## A Centered Row of Linked Badges
+
+Badges are images, so to make one clickable you wrap the `<img>` in an `<a>`. To center the row, wrap it in `<p align="center">`.
+
+```html
+<p align="center">
+  <a href="https://you.github.io/"><img src="https://img.shields.io/badge/website-you.github.io-6A11CB?style=flat-square" alt="Website" /></a>
+  <a href="https://www.linkedin.com/in/you/"><img src="https://img.shields.io/badge/linkedin-in%2Fyou-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+</p>
+```
+
+Put the `<a>` and `<img>` on **one line with no spaces between them.** A line break between the tags can add a small underlined gap after each badge.
+
+You'll learn to build badge URLs in the next module.
+
+---
+
+## Check It on a Phone
+
+Many reviewers first see your profile on a phone, from a link in an email or a LinkedIn message. Before you call a layout done:
+
+1. Open your profile on a phone, or in your desktop browser's developer tools with a phone-sized window.
+2. Check that card text is readable and nothing important is off-screen.
+3. Check that badge rows wrap cleanly instead of overflowing.
+4. Check images have a sensible width (`width="100%"` on banners keeps them inside the screen).
+
+<TryIt title="Your Top-Three Grid">
+
+Pick your three strongest projects from your Module 2 draft and build a one-row, three-card grid. Each card gets an emoji, a title linked to the repository, a one-sentence description, a tech line, and code and live links. Commit it and check the result on a phone.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Why do profile READMEs use HTML tables for card grids?",
+      options: ["Tables are required by GitHub", "CSS grid and flexbox are stripped, and tables still lay cells side by side", "Tables load faster", "Markdown can't show images"],
+      correctIndex: 1,
+      explanation: "With no CSS allowed, tables are the reliable way to place content side by side."
+    },
+    {
+      question: "Your cards have uneven heights and the short ones float to the middle. Which attribute fixes that?",
+      options: ["align=\"left\"", "valign=\"top\"", "height=\"100%\"", "border=\"0\""],
+      correctIndex: 1,
+      explanation: "valign=\"top\" aligns every cell's content to the top of the row."
+    },
+    {
+      question: "How many columns are safe for a card grid that will be viewed on phones?",
+      options: ["Two or three", "Five", "Eight", "As many as you have projects"],
+      correctIndex: 0,
+      explanation: "Wider tables scroll sideways on phones, hiding cards. Two or three columns stay readable."
+    }
+  ]}
+/>
