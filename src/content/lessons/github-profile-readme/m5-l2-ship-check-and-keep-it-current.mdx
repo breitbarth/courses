@@ -1,0 +1,143 @@
+---
+title: "Ship It, Check It, Keep It Current"
+description: "Run a pre-launch checklist (links, images, alt text, phone, honesty), get a peer review, publish, and set a simple routine so your profile never goes stale."
+module: 5
+moduleTitle: "Stats, Shipping, and Upkeep"
+lesson: 2
+duration: "40 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+import ProcessFlow from '@components/ProcessFlow.astro';
+
+## The Launch Checklist
+
+A profile with one broken link looks careless, and you won't notice it because you never click your own links. Check everything once, the way a stranger would.
+
+<ProcessFlow
+  label="Pre-launch checks, in order"
+  color="#6a11cb"
+  steps={[
+    { title: "Links", detail: "Every link returns 200" },
+    { title: "Images", detail: "Every image loads and has alt text" },
+    { title: "Phone", detail: "Readable, nothing off-screen" },
+    { title: "Honesty", detail: "Titles, dates and numbers match your résumé" },
+    { title: "Peer review", detail: "Someone else's 30 seconds" },
+  ]}
+/>
+
+<CodeLab title="Check Every Link From a Terminal">
+
+In Codespaces (or any terminal) inside your profile repository, this lists every link in your README that doesn't return `200`:
+
+```bash
+grep -oE 'https?://[^)" ]+' README.md | sort -u | while read -r url; do
+  code=$(curl -s -o /dev/null -L -m 20 -w '%{http_code}' "$url")
+  [ "$code" = "200" ] || echo "$code  $url"
+done
+echo "done"
+```
+
+If it prints only `done`, every link works. A few sites (LinkedIn, for example) block automated requests and return `999` or `403` even when the link is fine. Open those by hand.
+
+</CodeLab>
+
+Then on the **live profile** in a browser:
+
+- [ ] Every image loads: banner, badges, icons, stats.
+- [ ] Every image has meaningful **alt text** (hover in some browsers, or check the source).
+- [ ] The page reads well in **light and dark mode.**
+- [ ] On a **phone**, cards are readable and badge rows wrap.
+- [ ] Every **title, date and number** matches your résumé and LinkedIn.
+- [ ] Nothing **private** is exposed: phone, address, confidential project names.
+- [ ] Your **pinned repositories** each have a README of their own.
+
+<Pitfall title="Pinned Repos With No README">
+
+**Common mistake:** a polished profile README that sends people to pinned repositories with no README, no description, and a default name like `project-final-v2`. The hiring manager's next click lands on a bare file list. Give every pinned repository a one-line description (the ⚙️ next to "About"), a README with what it is, how to run it, a screenshot, and your role.
+
+</Pitfall>
+
+---
+
+## Peer Review: Someone Else's 30 Seconds
+
+You can't skim your own page with fresh eyes. Swap profiles with a classmate or colleague and give each other 30 seconds, then answer:
+
+1. What does this person do, in one sentence?
+2. What's the best thing they've built?
+3. Where did you click first, and did it work?
+4. One thing that felt like *them*, and one thing that felt like a template.
+
+Fix the answers that didn't match what you intended.
+
+---
+
+## Keep It Current
+
+A profile that says "Right now: preparing for finals" in July quietly tells visitors you've stopped looking at it. Set a light routine:
+
+| When | What |
+|---|---|
+| Every new project | Add a card or a line; consider re-pinning |
+| Every new role, title change, or role you've left | Update experience, using the real title; switch to past tense for roles you've left |
+| Every term or quarter | Rewrite "Right now"; re-run the link check |
+| Once a year | Re-read the whole page as a stranger; trim anything that no longer represents you |
+
+Put a calendar reminder at the start of each term. It takes fifteen minutes.
+
+---
+
+## Final Project: Publish Your Profile
+
+<TryIt title="Ship Your Profile README">
+
+Publish a profile README that includes:
+
+1. **A header you own:** a custom banner or a clean name-and-pitch heading, plus 3–5 link badges in your palette.
+2. **A first-person intro** of 2–4 sentences, and a "Right now" or equivalent section.
+3. **At least three projects** as cards or entries, each with what it is, your part, and a link.
+4. **Experience or activities** using your real titles and numbers you can defend.
+5. **A toolbox** of tools you've actually shipped with.
+6. **One personal touch** that makes the page yours.
+7. **A passing checklist:** links, images and alt text, phone, light and dark mode, honesty.
+
+Then share your profile link with one person who matters for your next step (a mentor, a recruiter, a career advisor) and ask for one piece of feedback.
+
+</TryIt>
+
+### Self-Assessment
+
+| Criterion | Needs work | Solid | Excellent |
+|---|---|---|---|
+| **Clarity** | A stranger can't say what you do | Pitch is clear | Pitch is clear *and* distinctive |
+| **Proof** | Projects are listed without context | Projects say what they are | Each project shows your part and a result or demo |
+| **Honesty** | Titles or numbers don't match your résumé | Consistent | Consistent, and every number has a known source |
+| **Identity** | Looks like a template | Some personal choices | Palette, voice and motif are clearly yours |
+| **Quality** | Broken links or images | Everything works | Works, accessible, and readable on a phone in both themes |
+
+<Quiz
+  questions={[
+    {
+      question: "The link-check loop prints '999 https://www.linkedin.com/in/you/'. What does that most likely mean?",
+      options: ["Your LinkedIn profile is deleted", "LinkedIn blocks automated requests; check the link by hand", "Your README is broken", "You need a premium account"],
+      correctIndex: 1,
+      explanation: "Some sites refuse scripted requests. Verify those links manually in a browser."
+    },
+    {
+      question: "Your 'Right now' section still describes last spring. What's the fix that keeps this from happening again?",
+      options: ["Delete the section", "A short routine, such as reviewing the profile at the start of every term", "Add more badges", "Make the repo private"],
+      correctIndex: 1,
+      explanation: "A light, scheduled review keeps the page current with about fifteen minutes of work each term."
+    },
+    {
+      question: "A peer says your page 'looks like a template.' What's the most effective response?",
+      options: ["Add more stats cards", "Change your palette, section voice, or banner motif to reflect you", "Copy a different template", "Remove your projects"],
+      correctIndex: 1,
+      explanation: "Identity comes from your own colors, words and motif, not from adding more widgets."
+    }
+  ]}
+/>

@@ -1,0 +1,141 @@
+---
+title: "A Custom SVG Banner"
+description: "Replace the generic typing-text header with a banner file you own: an SVG with your colors, gentle animation, safe fonts, a dark-mode variant, and alt text."
+module: 4
+moduleTitle: "Your Visual Identity"
+lesson: 2
+duration: "40 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+
+## Why an SVG You Own
+
+GitHub strips CSS from your README, but it can't strip CSS from an **image**. An SVG file is an image that's also text: shapes, colors, fonts and even animation, all in a file you can edit. Saved in your profile repository, it has three advantages over the popular "typing text" header services:
+
+- **It's yours.** Your colors, your layout, your motif, not the same effect thousands of profiles use.
+- **It doesn't go down.** It's served from your own repository, not a free service that can be paused.
+- **It's fast and sharp** at any size, because it's vector graphics.
+
+The running example's banner is a dark purple gradient with twinkling pixel stars, a `> PLAYER ONE` line, the name in a monospace font, a blinking cursor, and a small bouncing pixel volleyball, because the owner coaches volleyball and makes pixel art. Your motif should come from your own life.
+
+---
+
+## A Starter Banner
+
+<CodeLab title="assets/banner.svg">
+
+Create a folder named `assets` in your profile repository and add this file as `assets/banner.svg`:
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300"
+     role="img" aria-label="Jordan Lee. Web developer in Austin. I build tools people actually use.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+
+  <g font-family="'Courier New', Courier, monospace">
+    <text x="72" y="140" fill="#ffffff" font-size="60" font-weight="700">JORDAN LEE</text>
+    <text x="72" y="185" fill="#a5f3fc" font-size="22">Web developer · Austin, TX</text>
+    <text x="72" y="225" fill="#67e8f9" font-size="18">I build tools people actually use.<tspan fill="#ffffff">█<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>
+  </g>
+
+  <!-- a small motif: one twinkling star -->
+  <rect x="1040" y="80" width="12" height="12" fill="#e0f2fe">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
+```
+
+Then put it at the very top of `README.md`:
+
+```html
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Jordan Lee. Web developer in Austin. I build tools people actually use." />
+</p>
+```
+
+</CodeLab>
+
+The `<animate>` elements are SVG's built-in animation (called SMIL). They keep working when the SVG is shown as an image, which is why the cursor blinks on GitHub even though GitHub allows no JavaScript.
+
+---
+
+## The Font Trap
+
+An SVG shown as an image **can't load web fonts.** If you write `font-family="Fira Code"` and the viewer doesn't have Fira Code installed, they see a fallback font, and your carefully measured layout shifts.
+
+Two safe options:
+
+1. **Use font stacks everyone has:** `'Courier New', Courier, monospace` or `system-ui, -apple-system, 'Segoe UI', sans-serif`. Leave extra room on the right, because different systems render text at slightly different widths.
+2. **Convert text to outlines** in a design tool (Figma, Inkscape) for a logo-style name. It then looks identical everywhere, but you must keep the alt text up to date since the words are now shapes.
+
+<Pitfall title="Motion That Never Stops Being Loud">
+
+**Common mistake:** fast, large, constant animation (spinning logos, flashing colors). It's distracting, and fast flashing can be a real problem for people with vestibular disorders or photosensitive epilepsy. Keep motion **small, slow and optional to the meaning**: a blinking cursor, a few twinkling dots, a gentle bounce. Never flash more than three times per second.
+
+</Pitfall>
+
+---
+
+## Light and Dark Mode
+
+Visitors use GitHub in light or dark mode. A dark banner looks fine in both, but if you design a light one, give dark-mode visitors their own version:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+  <img src="assets/banner-light.svg" width="100%" alt="Jordan Lee. Web developer in Austin." />
+</picture>
+```
+
+The `<img>` inside is the default and carries the alt text.
+
+---
+
+## Checking Your Banner
+
+- **Open the file directly** in your browser (on GitHub, click the file, then **Raw**) to see the animation and catch typos.
+- **Check the live profile** in both light and dark mode (GitHub **Settings → Appearance**).
+- **Check on a phone.** At small widths, text below about 16px in a 1200-wide banner becomes hard to read.
+
+<TryIt title="Make It Yours">
+
+Start from the starter banner and change:
+
+1. The gradient to your palette from the last lesson.
+2. The three lines of text to your name, your role and place, and your pitch.
+3. The motif to one small thing from your life: a note for a musician, a leaf for a gardener, a pixel sprite for a gamer. Squares (`<rect>`) on a grid are the easiest way to draw pixel art.
+4. The `aria-label` and the `alt` text to match the words on the banner.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Why can an SVG banner have colors and animation when the README itself can't use CSS?",
+      options: ["GitHub makes an exception for banners", "The SVG is displayed as an image, and its contents aren't sanitized like README HTML", "SVGs run JavaScript", "It only works in dark mode"],
+      correctIndex: 1,
+      explanation: "The README shows the SVG as an image. Its internal styling and SMIL animation render inside the image."
+    },
+    {
+      question: "Your banner uses font-family=\"Fira Code\". What might visitors see?",
+      options: ["Fira Code, always", "A fallback font, possibly with shifted layout", "No text at all", "An error message"],
+      correctIndex: 1,
+      explanation: "An SVG shown as an image can't load web fonts, so viewers without the font installed get a fallback."
+    },
+    {
+      question: "Which animation is the most appropriate for a profile banner?",
+      options: ["A full-banner color flash every half second", "A slow blinking cursor and a few twinkling dots", "Spinning text", "A strobe effect behind your name"],
+      correctIndex: 1,
+      explanation: "Small, slow motion adds life without distracting or harming people sensitive to flashing."
+    }
+  ]}
+/>

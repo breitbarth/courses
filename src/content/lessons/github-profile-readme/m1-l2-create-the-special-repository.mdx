@@ -1,0 +1,124 @@
+---
+title: "Create the Special Repository"
+description: "Make the username repository that GitHub turns into your profile README, edit it in the browser or in Codespaces, and tidy up the sidebar and pinned repos around it."
+module: 1
+moduleTitle: "How Profile READMEs Work"
+lesson: 2
+duration: "25 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+import ProcessFlow from '@components/ProcessFlow.astro';
+
+## The One Rule
+
+GitHub shows a profile README when **three things are true**:
+
+1. You own a repository whose name is **exactly your username** (same spelling; GitHub ignores letter case).
+2. The repository is **public**.
+3. It has a file named **README.md** at the top level (the root), not in a folder.
+
+If your username is `jdoe-dev`, the repository is `jdoe-dev/jdoe-dev`. When you type that name on the "Create a new repository" page, GitHub shows a small note saying it's a special repository. That note is your confirmation you got the name right.
+
+<ProcessFlow
+  label="From nothing to a live profile README"
+  color="#6a11cb"
+  steps={[
+    { title: "New repository", detail: "Name it exactly your username" },
+    { title: "Public + README", detail: "Tick 'Add a README file'" },
+    { title: "Edit README.md", detail: "In the browser or in Codespaces" },
+    { title: "Commit", detail: "Commit to the main branch" },
+    { title: "Visit your profile", detail: "github.com/your-username" },
+  ]}
+/>
+
+---
+
+## Step by Step
+
+<CodeLab title="Create Your Profile Repository">
+
+1. Sign in to GitHub and click **+** (top right) → **New repository**.
+2. In **Repository name**, type your username exactly. Watch for the special-repository note.
+3. Choose **Public**.
+4. Tick **Add a README file**. Leave the other options alone.
+5. Click **Create repository**.
+6. Open `README.md` and click the pencil icon to edit. Replace the starter text with one line for now:
+
+```markdown
+# Hi, I'm Jordan 👋
+
+I build small web apps and I'm learning machine learning.
+```
+
+7. Click **Commit changes**, keep "Commit directly to the main branch", and confirm.
+8. Visit `github.com/your-username`. Your line now sits above your pinned repositories.
+
+</CodeLab>
+
+The starter README GitHub creates contains an HTML comment explaining that the repository is special. Comments (text between `<!--` and `-->`) never show on the page, so you can delete it or keep notes to yourself there.
+
+---
+
+## Editing Comfortably
+
+The browser editor is fine for small changes. Once you start adding badges, tables and images, you'll want a real editor with a preview:
+
+- **On github.com:** press the period key (`.`) on your repository page to open the web editor (github.dev). Open `README.md` and use the preview button. Nothing to install.
+- **In GitHub Codespaces:** from the repository, click **Code → Codespaces → Create codespace on main**. You get VS Code in the browser with a terminal, so you can also check links and images (Module 5). The free monthly quota is plenty for this.
+- **On your own machine:** clone the repository and use any editor with Markdown preview.
+
+Whichever you choose, **GitHub's own rendering is the final word.** Editor previews don't always match GitHub exactly, especially for HTML. Always check the live profile after you push.
+
+---
+
+## The Frame Around Your README
+
+A great README inside a messy frame still looks messy. Spend ten minutes on the parts GitHub fills from settings:
+
+| Where | What to set | Tip |
+|---|---|---|
+| Profile photo | A clear photo or a consistent avatar | Use the same image as on LinkedIn so people know it's you |
+| Name and bio | Your name and a one-line description | "Software engineering student · web + ML" beats a quote |
+| Links | Website, LinkedIn, location (optional) | These appear in the sidebar; no need to repeat all of them |
+| Pinned repositories | Up to 6, in the order you want | Pin your best work, not your newest. A class assignment with no README is a weak pin |
+
+To pin, click **Customize your pins** on your profile.
+
+<Pitfall title="Making the Repository Private 'Until It's Ready'">
+
+**Common mistake:** creating `username/username` as private so nobody sees a half-finished page. A private profile repository doesn't show at all, so you can't preview it on your real profile. Instead, start public with one honest sentence. A short, accurate README is better than none, and nobody is grading your first commit.
+
+</Pitfall>
+
+<TryIt title="Ship Version 0.1">
+
+Create your profile repository today with just three lines: a heading with your name, one sentence about what you do, and one sentence about what you're learning. Then update your bio and pin your two best repositories. You'll replace all of it later, but you'll have something live to improve.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Your username is 'MariaLopez'. Which repository becomes your profile README?",
+      options: ["MariaLopez/profile", "MariaLopez/MariaLopez", "MariaLopez/README", "MariaLopez/github.io"],
+      correctIndex: 1,
+      explanation: "The repository name must match your username. GitHub ignores case, so 'marialopez' would also work."
+    },
+    {
+      question: "You created the right repository, but the README doesn't appear on your profile. Which is the most likely cause?",
+      options: ["The repository is private", "The README has no badges", "You haven't starred it", "It's less than a day old"],
+      correctIndex: 0,
+      explanation: "A profile README only shows when the repository is public and README.md is at the root."
+    },
+    {
+      question: "Your editor preview looks perfect, but the live profile shows a broken layout. Which do you trust?",
+      options: ["The editor preview", "The live GitHub profile", "Whichever looks better", "Neither; READMEs are random"],
+      correctIndex: 1,
+      explanation: "GitHub sanitizes and renders Markdown its own way. The live profile is what visitors see, so it's the final check."
+    }
+  ]}
+/>
