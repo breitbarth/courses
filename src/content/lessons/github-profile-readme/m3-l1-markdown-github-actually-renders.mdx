@@ -69,6 +69,8 @@ GitHub sanitizes your HTML for security. These are removed without an error mess
 
 So how do fancy profiles get colors, animation and custom fonts? Through **images**: badges, SVG banners and stats cards are pictures, rendered by an image service or stored in your repo. That's what Module 4 is about.
 
+If you use an AI assistant to write your README (Module 6), tell it this up front. Assistants know CSS well and will happily write `style` attributes and `<style>` blocks that look great in the chat's preview and vanish on GitHub.
+
 <Pitfall title="Markdown Inside an HTML Block">
 
 **Common mistake:** writing `**bold**` or `[a link](url)` inside a `<td>` or `<p align="center">` and finding the raw asterisks on the page. Inside an HTML block, GitHub often treats the content as HTML, not Markdown. Either use HTML (`<b>`, `<a href>`) inside the block, or leave a blank line after the opening tag and before the closing tag so GitHub switches back to Markdown.

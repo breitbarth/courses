@@ -1,0 +1,144 @@
+---
+title: "Building It With an AI Assistant"
+description: "Use an AI assistant to draft and lay out your profile one section at a time, feeding it your real facts and links so it builds from your material instead of guessing."
+module: 6
+moduleTitle: "Building It With AI"
+lesson: 1
+duration: "35 min"
+---
+
+import Pitfall from '@components/Pitfall.astro';
+import TryIt from '@components/TryIt.astro';
+import Quiz from '@components/Quiz.astro';
+import CodeLab from '@components/CodeLab.astro';
+import ProcessFlow from '@components/ProcessFlow.astro';
+
+## Why This Module Comes Last
+
+An AI assistant can write a complete profile README, badges and card grids included, in under a minute. That's exactly why this module comes after the others: the hard parts of a profile were never the Markdown. They're deciding what story to tell, keeping every title and number true, and making the page look like you. Those are judgment calls, and the first five modules are what let you make them.
+
+Used well, AI saves you the tedious parts (badge URLs, table markup, SVG coordinates) so you can spend your time on the parts only you can do.
+
+---
+
+## You Supply the Facts, It Supplies the Markup
+
+The single most important rule: **an AI assistant only knows what you give it.** Ask it to "write me a GitHub profile" and it fills the gaps with plausible-sounding guesses: a job title that sounds better than yours, a metric nobody measured, a project description that's close but wrong. Give it your real material and it has nothing to invent.
+
+Before you open a chat, collect a **source pack**:
+
+| Include | Why |
+|---|---|
+| Your résumé (or LinkedIn export) | Titles, dates and numbers come from here, not from the AI |
+| Your one-sentence pitch and reader (Module 2) | The AI can't decide your story for you |
+| A list of projects with real links and **your part** | So every card links to something that exists |
+| Your palette (hex codes) and motif (Module 4) | So the page looks like you, not like the AI's default |
+| Anything that must **not** appear | Phone, private projects, roles you've left, unlaunched plans |
+
+<ProcessFlow
+  label="Building a profile with an AI assistant"
+  color="#6a11cb"
+  steps={[
+    { title: "Source pack", detail: "Résumé, pitch, project links, palette, no-go list" },
+    { title: "One section", detail: "Ask for a single section, not the whole page" },
+    { title: "Check facts", detail: "Every title, date, number and link against your sources" },
+    { title: "Commit and view", detail: "Look at the live profile, not the chat" },
+    { title: "Next section", detail: "Repeat until done" },
+  ]}
+/>
+
+---
+
+## One Section at a Time
+
+Asking for the whole page at once gives you a long answer that's hard to check and easy to accept without reading. Work section by section, the same way you'd review a pull request in small pieces.
+
+<CodeLab title="Prompts That Work">
+
+**Set up the session once:**
+
+```text
+I'm building my GitHub profile README (the username/username repo).
+My reader: hiring managers for junior backend roles.
+My pitch: "I build Python APIs and I'm learning to deploy ML models on AWS."
+Palette: #0F172A (dark), #0E7490, #67E8F9, #E0F2FE.
+Rules:
+- Use only facts from the material I paste. If something is missing, ask me; don't invent it.
+- Use my exact job titles and dates.
+- No phone number, no email, nothing marked "private" below.
+- GitHub strips CSS, style attributes and scripts, so use only HTML GitHub allows.
+```
+
+**Then ask for one section, with its material:**
+
+```text
+Make a 3-column project card grid (HTML table, valign="top", width="33%").
+One emoji, the title linked to the repo, one sentence, a tech line in <code>,
+and code/live links. Projects (with my part in brackets):
+1. pipeline-lab — https://github.com/jdoe/pipeline-lab — follows one question
+   through embeddings and retrieval [I built the whole thing]
+2. ...
+```
+
+**For the banner, describe what you want and let it write the SVG:**
+
+```text
+Write assets/banner.svg, 1200x300, gradient from #0F172A to #0E7490.
+Name "JORDAN LEE" in 'Courier New', monospace, a subtitle, and a blinking cursor
+using SMIL <animate>. Add one small pixel-art coffee cup on the right that
+gently bobs. Include role="img" and an aria-label with all the text.
+```
+
+</CodeLab>
+
+---
+
+## Which Tool Where
+
+Any capable assistant works. What changes is how much it can do on its own:
+
+- **A chat assistant** (in your browser): you paste material in and copy Markdown out. Safest for beginners, because nothing changes until you commit it yourself.
+- **A coding agent** that works on your files (Claude Code, GitHub Copilot in agent mode, and similar), run in a Codespace or a local clone of your profile repo: it can edit `README.md`, create `assets/banner.svg`, and even run the link-check script from Module 5. Faster, but review every diff before you commit, and don't let it push without you looking.
+
+Whichever you use, **the live GitHub profile is still the final check.** The assistant's preview of its own Markdown is a guess about how GitHub will render it.
+
+<Pitfall title="Asking It to 'Make It Look Like' Someone Else's Profile">
+
+**Common mistake:** pasting a profile you admire and asking the AI to "make mine like this." It will, very faithfully: same section order, same badge style, same header effect, sometimes the same sentence shapes. You end up with a copy that took less effort and says less about you. Instead, name the techniques you liked ("a card grid for projects, a collapsible section for older work") and give it **your** palette, motif and voice.
+
+</Pitfall>
+
+<TryIt title="Build One Section With AI">
+
+1. Write your source pack in a text file.
+2. Start a session with the setup prompt above, adapted to you.
+3. Ask for one section only: your project grid is a good first choice.
+4. Before pasting it into `README.md`, check every link, title and claim against your source pack. Note anything the AI added that wasn't in your material.
+5. Commit, then look at the live profile.
+
+Keep your list of "things the AI added." You'll use it in the next lesson.
+
+</TryIt>
+
+<Quiz
+  questions={[
+    {
+      question: "Why give an AI assistant your résumé and project links before asking for a profile?",
+      options: ["It makes the answer longer", "Without real facts, it fills gaps with plausible guesses", "AI tools require a résumé", "It makes the badges more colorful"],
+      correctIndex: 1,
+      explanation: "An assistant only knows what you provide. Missing facts get filled with plausible but possibly false details."
+    },
+    {
+      question: "Why ask for one section at a time instead of the whole page?",
+      options: ["AI can't write long answers", "Small pieces are easier to check properly before you commit them", "GitHub limits README length", "It's cheaper"],
+      correctIndex: 1,
+      explanation: "Like a small pull request, a single section is easy to review line by line; a whole page invites skimming."
+    },
+    {
+      question: "A coding agent edited your README in a Codespace. What should happen before anything is pushed?",
+      options: ["Nothing; agents are reliable", "You review the diff and check the result on the live profile", "Ask the agent if it's correct", "Push, then check next month"],
+      correctIndex: 1,
+      explanation: "You own what goes on your profile. Review every change, and treat the live page as the final check."
+    }
+  ]}
+/>
